@@ -32,6 +32,14 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Wardn uses your photos to attach residents' ID proofs.",
+          "cameraPermission": "Wardn uses the camera to photograph residents' ID proofs.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

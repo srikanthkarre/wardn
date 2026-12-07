@@ -1,11 +1,12 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 
+import { DriveCard } from '@/components/drive-card';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { Card, Screen } from '@/components/ui/screen';
 import { supabase } from '@/lib/supabase';
-import { ROLE_LABELS } from '@/lib/types';
+import { ROLE_LABELS, STAFF_ROLES } from '@/lib/types';
 import { useAuth } from '@/providers/auth-provider';
 import { useActiveHostel, useHostel } from '@/providers/hostel-provider';
 
@@ -44,6 +45,10 @@ export default function SettingsScreen() {
           <Button title="Add another hostel" variant="secondary" onPress={() => router.push('/create-hostel')} />
         ) : null}
       </Card>
+
+      {STAFF_ROLES.includes(active.role) ? (
+        <DriveCard orgId={active.hostel.org_id} hostelId={active.hostel_id} isOwner={active.role === 'owner'} />
+      ) : null}
 
       <Button title="Sign out" variant="danger" onPress={signOut} />
     </Screen>
