@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AccountCard } from '@/components/account-card';
+import { IdProofsCard } from '@/components/id-proofs-card';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { Card, Screen } from '@/components/ui/screen';
@@ -14,7 +15,14 @@ import { useTheme } from '@/hooks/use-theme';
 import { formatDate, todayISO } from '@/lib/dates';
 import { invalidateHostelData, useStudent } from '@/lib/queries';
 import { supabase } from '@/lib/supabase';
-import { FINANCE_ROLES, MANAGER_ROLES, RESIDENT_STATE_LABELS, residentState, type StudentDetail } from '@/lib/types';
+import {
+  FINANCE_ROLES,
+  MANAGER_ROLES,
+  RESIDENT_STATE_LABELS,
+  residentState,
+  STAFF_ROLES,
+  type StudentDetail,
+} from '@/lib/types';
 import { useActiveHostel } from '@/providers/hostel-provider';
 
 export default function ResidentScreen() {
@@ -55,6 +63,9 @@ export default function ResidentScreen() {
             <Row label="Guardian phone" value={s.guardian_phone} />
             <Row label="Emergency contact" value={s.emergency_contact} />
           </Card>
+          {STAFF_ROLES.includes(role) ? (
+            <IdProofsCard studentId={s.id} orgId={hostel.org_id} canEdit={MANAGER_ROLES.includes(role)} />
+          ) : null}
           <Card>
             <ThemedText type="smallBold">Stays</ThemedText>
             {s.allocations.length === 0 ? (

@@ -197,3 +197,31 @@ export type FinanceSummary = {
   outstanding: number;
   advance_held: number;
 };
+
+/** The organization's linked Google account (no tokens: those stay on the server). */
+export type DriveConnection = {
+  org_id: string;
+  google_email: string | null;
+  root_folder_id: string | null;
+  status: 'connected' | 'error' | 'disconnected';
+  last_error: string | null;
+  connected_at: string;
+};
+
+/** A hostel's Drive folders, sheet and sync state. */
+export type DriveHostel = {
+  hostel_id: string;
+  folder_id: string | null;
+  sheet_id: string | null;
+  dirty_since: string | null;
+  sync_started_at: string | null;
+  last_synced_at: string | null;
+  last_error: string | null;
+};
+
+/** An ID-proof photo kept in the resident's Drive folder. */
+export type IdProofFile = {
+  id: string;
+  file_name: string;
+  created_at: string;
+};
